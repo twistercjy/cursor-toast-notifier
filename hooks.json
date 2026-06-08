@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterAgentResponse": [
+      {
+        "command": "powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File ./hooks/save-response.ps1",
+        "timeout": 3
+      }
+    ],
+    "stop": [
+      {
+        "command": "powershell -ExecutionPolicy Bypass -WindowStyle Hidden -File ./hooks/notify-done.ps1",
+        "timeout": 5
+      }
+    ]
+  }
+}
